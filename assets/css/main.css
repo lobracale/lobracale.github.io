@@ -1,0 +1,695 @@
+/* ==========================================================================
+   THÈME STUDIO GHIBLI — Portfolio de Loïc Bracale
+   Atmosphère aquarelle, forêt enchantée, ciel d'été et esprits de la nature
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+  --sky-top: #cbe7f7;
+  --sky-mid: #e8f4ea;
+  --meadow-cream: #fbf8ef;
+  --parchment: #fffdf7;
+  --parchment-alt: #f4efe1;
+  --forest-deep: #243b2c;
+  --forest-mid: #3a5a40;
+  --moss-green: #588157;
+  --sage-light: #a3b18a;
+  --sun-gold: #e09f3e;
+  --terracotta: #c85a32;
+  --sky-blue: #4a8db7;
+  --ink-dark: #2c2a25;
+  --ink-muted: #5a574f;
+  --border-soft: rgba(88, 129, 87, 0.25);
+  --shadow-ghibli: 0 12px 30px rgba(36, 59, 44, 0.10);
+  --shadow-hover: 0 18px 40px rgba(36, 59, 44, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--ink-dark);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 35%, var(--meadow-cream) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Nuages et décor céleste en arrière-plan */
+.ghibli-sky-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ghibli-cloud {
+  position: absolute;
+  opacity: 0.72;
+  filter: drop-shadow(0 8px 18px rgba(74, 141, 183, 0.12));
+  animation: driftCloud linear infinite;
+}
+
+.ghibli-cloud.c1 { top: 6%; left: -15%; width: 260px; animation-duration: 68s; }
+.ghibli-cloud.c2 { top: 18%; left: -20%; width: 190px; animation-duration: 52s; animation-delay: -18s; opacity: 0.55; }
+.ghibli-cloud.c3 { top: 32%; left: -12%; width: 310px; animation-duration: 82s; animation-delay: -35s; opacity: 0.45; }
+
+@keyframes driftCloud {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(135vw); }
+}
+
+/* Particules magiques (Kodama / lucioles / pétales) */
+#ghibli-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ghibli-sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe6 0%, rgba(255, 232, 133, 0.8) 50%, transparent 100%);
+  box-shadow: 0 0 10px rgba(255, 238, 150, 0.9);
+  animation: floatSparkle ease-in-out infinite;
+}
+
+@keyframes floatSparkle {
+  0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.35; }
+  50% { transform: translateY(-28px) scale(1.25); opacity: 0.95; }
+}
+
+/* Typographie Ghibli */
+h1, h2, h3, .sitename {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--forest-deep);
+  letter-spacing: 0.3px;
+}
+
+a {
+  color: var(--forest-mid);
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+a:hover {
+  color: var(--terracotta);
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION
+   ========================================================================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(251, 248, 239, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--border-soft);
+  box-shadow: 0 4px 20px rgba(36, 59, 44, 0.06);
+  padding: 12px 24px;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-totoro-badge {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e8f4ea, #d8ebd9);
+  border: 2px solid var(--moss-green);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(58, 90, 64, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.logo:hover .logo-totoro-badge {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.sitename {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--forest-deep);
+}
+
+.navmenu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navmenu a {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  color: var(--forest-deep);
+  position: relative;
+}
+
+.navmenu a:hover,
+.navmenu a.active {
+  background: var(--moss-green);
+  color: #fffdf7;
+  box-shadow: 0 4px 12px rgba(88, 129, 87, 0.28);
+}
+
+.header-social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-social-links a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--parchment);
+  border: 1.5px solid var(--border-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--forest-mid);
+  font-size: 1rem;
+  box-shadow: 0 3px 8px rgba(36, 59, 44, 0.06);
+}
+
+.header-social-links a:hover {
+  background: var(--sun-gold);
+  color: #fff;
+  border-color: var(--sun-gold);
+  transform: translateY(-2px);
+}
+
+.mobile-nav-toggle {
+  display: none;
+  background: var(--parchment);
+  border: 1.5px solid var(--moss-green);
+  color: var(--forest-deep);
+  border-radius: 10px;
+  padding: 6px 11px;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   MAIN & CONTENEURS
+   ========================================================================== */
+.main {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 40px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 45px 0;
+}
+
+/* ==========================================================================
+   HERO & PAGE TITLE GHIBLI
+   ========================================================================== */
+.hero-ghibli {
+  padding: 55px 0 35px;
+  text-align: center;
+}
+
+.ghibli-card-hero {
+  background: linear-gradient(145deg, rgba(255, 253, 247, 0.92), rgba(244, 239, 225, 0.88));
+  border: 2px solid var(--border-soft);
+  border-radius: 32px;
+  padding: 48px 32px 36px;
+  box-shadow: var(--shadow-ghibli);
+  position: relative;
+  overflow: hidden;
+}
+
+.ghibli-card-hero::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(224, 159, 62, 0.18), transparent 70%);
+  border-radius: 50%;
+}
+
+.ghibli-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #e6f0e4;
+  color: var(--forest-mid);
+  border: 1px solid rgba(88, 129, 87, 0.3);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero-ghibli h2 {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  margin: 0 0 14px;
+  line-height: 1.18;
+}
+
+.underlight {
+  color: var(--terracotta);
+  background: linear-gradient(120deg, rgba(224, 159, 62, 0.25) 0%, rgba(163, 177, 138, 0.3) 100%);
+  padding: 0 10px;
+  border-radius: 10px;
+}
+
+.hero-ghibli p {
+  font-size: 1.12rem;
+  color: var(--ink-muted);
+  max-width: 680px;
+  margin: 0 auto 26px;
+  line-height: 1.65;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.btn-ghibli {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--moss-green), var(--forest-mid));
+  color: #fffdf7 !important;
+  font-weight: 700;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 2px solid var(--forest-mid);
+  box-shadow: 0 6px 18px rgba(58, 90, 64, 0.26);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-ghibli:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(58, 90, 64, 0.35);
+}
+
+.btn-ghibli-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--parchment);
+  color: var(--forest-deep) !important;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 2px solid var(--sun-gold);
+  box-shadow: 0 4px 12px rgba(224, 159, 62, 0.16);
+}
+
+.btn-ghibli-secondary:hover {
+  background: var(--sun-gold);
+  color: #fff !important;
+  transform: translateY(-3px);
+}
+
+/* Illustration panoramique Ghibli dans le hero */
+.ghibli-meadow-illustration {
+  max-width: 780px;
+  margin: 12px auto 0;
+}
+
+.ghibli-meadow-illustration svg {
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  border: 2px solid var(--border-soft);
+  box-shadow: 0 8px 22px rgba(36, 59, 44, 0.1);
+}
+
+/* En-tête des sous-pages */
+.page-title-ghibli {
+  padding: 36px 0 12px;
+  text-align: center;
+}
+
+.page-title-box {
+  background: rgba(255, 253, 247, 0.88);
+  border: 2px solid var(--border-soft);
+  border-radius: 26px;
+  padding: 30px 24px;
+  box-shadow: var(--shadow-ghibli);
+  position: relative;
+}
+
+.page-title-box h1 {
+  font-size: 2.5rem;
+  margin: 0 0 8px;
+}
+
+.page-title-box p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   TITRES DE SECTIONS & GRILLES
+   ========================================================================== */
+.section-title {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.section-title h2 {
+  font-size: 2.15rem;
+  margin: 0 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 1.04rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* Cartes parchemin Ghibli */
+.ghibli-card {
+  background: rgba(255, 253, 247, 0.92);
+  border: 2px solid var(--border-soft);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--shadow-ghibli);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+}
+
+.ghibli-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--moss-green);
+}
+
+.ghibli-card h3 {
+  font-size: 1.55rem;
+  margin-top: 0;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ghibli-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ghibli-list li {
+  padding: 9px 0 9px 28px;
+  position: relative;
+  border-bottom: 1px dashed rgba(88, 129, 87, 0.22);
+  line-height: 1.55;
+}
+
+.ghibli-list li:last-child {
+  border-bottom: none;
+}
+
+.ghibli-list li::before {
+  content: "🌿";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  font-size: 0.95rem;
+}
+
+.ghibli-badge-year {
+  display: inline-block;
+  background: var(--sun-gold);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+/* Noiraudes (Susuwatari) interactives */
+.soot-sprite-corner {
+  position: absolute;
+  top: -16px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.soot-sprite-corner:hover {
+  transform: scale(1.25) rotate(14deg);
+}
+
+/* ==========================================================================
+   COMPÉTENCES (BARRES DE PROGRESSION FORESTIÈRES)
+   ========================================================================== */
+.skill-item {
+  margin-bottom: 16px;
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--forest-deep);
+}
+
+.skill-bar {
+  height: 12px;
+  background: #e6eadc;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(88, 129, 87, 0.25);
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--moss-green), var(--sun-gold));
+  border-radius: 999px;
+  transition: width 1s ease;
+}
+
+/* ==========================================================================
+   CONTACT
+   ========================================================================== */
+.info-item-ghibli {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--parchment-alt);
+  border-radius: 18px;
+  border: 1px solid var(--border-soft);
+}
+
+.info-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--moss-green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   FOOTER GHIBLI & COLLINE VERDOYANTE
+   ========================================================================== */
+.footer-ghibli {
+  position: relative;
+  z-index: 2;
+  margin-top: 50px;
+  background: linear-gradient(180deg, #3a5a40 0%, #243b2c 100%);
+  color: #f4efe1;
+  padding: 36px 20px 28px;
+  text-align: center;
+  border-top: 4px solid var(--sage-light);
+}
+
+.footer-ghibli .sitename {
+  color: #fffdf7;
+}
+
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.footer-social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 253, 247, 0.14);
+  color: #fffdf7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 253, 247, 0.25);
+}
+
+.footer-social a:hover {
+  background: var(--sun-gold);
+  border-color: var(--sun-gold);
+  transform: translateY(-3px);
+}
+
+.credits {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* Bouton retour en haut (Kodama) */
+.scroll-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--sun-gold);
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(36, 59, 44, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 999;
+  font-size: 1.2rem;
+}
+
+.scroll-top.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scroll-top:hover {
+  background: var(--terracotta);
+  transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   ANIMATIONS D'APPARITION
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 900px) {
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-nav-toggle {
+    display: inline-flex;
+  }
+
+  .navmenu ul {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 16px;
+    right: 16px;
+    flex-direction: column;
+    background: var(--parchment);
+    border: 2px solid var(--moss-green);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: var(--shadow-hover);
+  }
+
+  body.mobile-nav-active .navmenu ul {
+    display: flex;
+  }
+
+  .navmenu li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .navmenu a {
+    width: 100%;
+  }
+}
