@@ -1,0 +1,473 @@
+/* ==========================================================================
+   Thème Studio Ghibli pour le portfolio MyResume de Loïc Bracale
+   Palette inspirée de Mon Voisin Totoro, Le Voyage de Chihiro et Le Château Ambulant
+   ========================================================================== */
+
+:root {
+  --ghibli-sky-top: #cfe9f6;
+  --ghibli-sky-mid: #eaf5ec;
+  --ghibli-cream: #fcf9f0;
+  --ghibli-card-bg: rgba(255, 253, 246, 0.92);
+  --ghibli-forest-dark: #233d2c;
+  --ghibli-forest: #3a6347;
+  --ghibli-leaf: #588157;
+  --ghibli-mint: #84a98c;
+  --ghibli-gold: #e9c46a;
+  --ghibli-terracotta: #d47a57;
+  --ghibli-ink: #24332a;
+  --ghibli-muted: #4f6356;
+  --ghibli-border: rgba(88, 129, 87, 0.25);
+  --ghibli-shadow: 0 14px 34px rgba(35, 61, 44, 0.10);
+}
+
+/* Fond général aquarelle */
+body.ghibli-world {
+  background: linear-gradient(180deg, var(--ghibli-sky-top) 0%, var(--ghibli-sky-mid) 35%, var(--ghibli-cream) 100%);
+  background-attachment: fixed;
+  color: var(--ghibli-ink);
+  font-family: "Quicksand", "Poppins", sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body.ghibli-world h1,
+body.ghibli-world h2,
+body.ghibli-world h3,
+body.ghibli-world h4 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--ghibli-forest-dark);
+  font-weight: 700;
+}
+
+/* Ciel & Nuages flottants */
+.ghibli-sky-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ghibli-cloud {
+  position: absolute;
+  opacity: 0.72;
+  filter: drop-shadow(0 8px 16px rgba(100, 140, 160, 0.12));
+}
+
+.ghibli-cloud.cloud-1 {
+  top: 6%;
+  left: -10%;
+  width: 240px;
+  animation: floatCloud 55s linear infinite;
+}
+
+.ghibli-cloud.cloud-2 {
+  top: 22%;
+  left: 55%;
+  width: 190px;
+  opacity: 0.55;
+  animation: floatCloud 72s linear infinite reverse;
+}
+
+.ghibli-cloud.cloud-3 {
+  top: 48%;
+  left: 15%;
+  width: 210px;
+  opacity: 0.45;
+  animation: floatCloud 64s linear infinite;
+}
+
+@keyframes floatCloud {
+  0% { transform: translateX(-120px); }
+  50% { transform: translateX(120px); }
+  100% { transform: translateX(-120px); }
+}
+
+#ghibli-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.ghibli-leaf-particle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle at 30% 30%, #95d5b2, #52b788);
+  border-radius: 75% 0 75% 0;
+  opacity: 0.55;
+  animation: fallLeaf linear infinite;
+}
+
+@keyframes fallLeaf {
+  0% {
+    transform: translateY(-20px) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  15% { opacity: 0.65; }
+  85% { opacity: 0.65; }
+  100% {
+    transform: translateY(105vh) rotate(360deg) translateX(45px);
+    opacity: 0;
+  }
+}
+
+.main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Navigation latérale MyResume adaptée Ghibli */
+body.ghibli-world .navmenu a,
+body.ghibli-world .navmenu a:focus {
+  background: rgba(255, 253, 246, 0.92);
+  color: var(--ghibli-forest-dark);
+  border: 1px solid var(--ghibli-border);
+  box-shadow: 0 6px 18px rgba(35, 61, 44, 0.12);
+}
+
+body.ghibli-world .navmenu a:hover,
+body.ghibli-world .navmenu .active,
+body.ghibli-world .navmenu .active:focus {
+  background: var(--ghibli-forest);
+  color: #ffffff;
+  border-color: var(--ghibli-forest);
+}
+
+/* Hero Section */
+.ghibli-hero {
+  background: transparent !important;
+  padding-top: 48px;
+  padding-bottom: 32px;
+}
+
+.ghibli-hero::before {
+  display: none !important;
+}
+
+.ghibli-hero-card {
+  position: relative;
+  background: var(--ghibli-card-bg);
+  border: 1.5px solid var(--ghibli-border);
+  border-radius: 28px;
+  padding: 2.5rem 2.25rem 2rem;
+  box-shadow: var(--ghibli-shadow);
+  backdrop-filter: blur(8px);
+}
+
+.soot-sprite-badge {
+  position: absolute;
+  top: -18px;
+  right: 24px;
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18));
+  animation: bobSoot 3.4s ease-in-out infinite;
+}
+
+@keyframes bobSoot {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(5deg); }
+}
+
+.ghibli-pill,
+.ghibli-section-tag {
+  display: inline-block;
+  background: rgba(88, 129, 87, 0.14);
+  color: var(--ghibli-forest-dark);
+  border: 1px solid rgba(88, 129, 87, 0.28);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+}
+
+.ghibli-hero-card h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  margin-bottom: 0.5rem;
+  color: var(--ghibli-forest-dark);
+}
+
+.hero-typed-line {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ghibli-forest);
+  margin-bottom: 0.75rem;
+}
+
+.hero-typed-line .typed {
+  border-bottom: 3px solid var(--ghibli-gold);
+  padding-bottom: 2px;
+}
+
+.hero-subtitle {
+  color: var(--ghibli-muted);
+  font-size: 1.05rem;
+  max-width: 68ch;
+}
+
+.btn-ghibli-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3a6347, #588157);
+  color: #ffffff !important;
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(58, 99, 71, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-ghibli-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(58, 99, 71, 0.32);
+  color: #ffffff !important;
+}
+
+.btn-ghibli-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffdf6;
+  color: var(--ghibli-forest-dark) !important;
+  border: 1.5px solid var(--ghibli-leaf);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-ghibli-secondary:hover {
+  background: rgba(88, 129, 87, 0.12);
+  transform: translateY(-2px);
+}
+
+.ghibli-icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(88, 129, 87, 0.12);
+  color: var(--ghibli-forest-dark) !important;
+  border: 1px solid var(--ghibli-border);
+  font-size: 1.15rem;
+  transition: all 0.2s ease;
+}
+
+.ghibli-icon-btn:hover {
+  background: var(--ghibli-forest);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+.ghibli-meadow-banner {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--ghibli-border);
+  box-shadow: 0 8px 22px rgba(35, 61, 44, 0.12);
+}
+
+.ghibli-meadow-banner svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Sections & Panneaux */
+body.ghibli-world .section {
+  background: transparent;
+}
+
+body.ghibli-world .section-title h2 {
+  font-size: 2.35rem;
+  color: var(--ghibli-forest-dark);
+}
+
+body.ghibli-world .section-title h2::after {
+  background: var(--ghibli-leaf);
+}
+
+.ghibli-panel,
+.ghibli-stat-card {
+  background: var(--ghibli-card-bg);
+  border: 1.5px solid var(--ghibli-border);
+  border-radius: 24px;
+  box-shadow: var(--ghibli-shadow);
+  backdrop-filter: blur(6px);
+}
+
+.ghibli-portrait-frame {
+  padding: 10px;
+  background: linear-gradient(145deg, #d8f3dc, #fefae0);
+  border: 1.5px solid var(--ghibli-border);
+  border-radius: 22px;
+  box-shadow: 0 10px 24px rgba(35, 61, 44, 0.12);
+}
+
+.ghibli-info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ghibli-info-list li {
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ghibli-info-list i {
+  color: var(--ghibli-leaf);
+}
+
+.ghibli-info-list a {
+  color: var(--ghibli-forest);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ghibli-info-list a:hover {
+  text-decoration: underline;
+}
+
+/* Statistiques */
+.ghibli-stat-card {
+  padding: 1.75rem 1rem;
+  transition: transform 0.25s ease;
+}
+
+.ghibli-stat-card:hover {
+  transform: translateY(-4px);
+}
+
+body.ghibli-world .stats i {
+  background: linear-gradient(135deg, #3a6347, #588157);
+  color: #ffffff;
+}
+
+body.ghibli-world .stats .stats-item {
+  background: transparent;
+  box-shadow: none;
+  padding-top: 12px;
+}
+
+/* Barres de compétences */
+body.ghibli-world .skills .progress-bar-wrap {
+  background: rgba(88, 129, 87, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+body.ghibli-world .skills .progress-bar {
+  background: linear-gradient(90deg, #3a6347, #74c69d);
+  border-radius: 999px;
+}
+
+/* Parcours (Timeline) */
+body.ghibli-world .resume .resume-item {
+  border-left: 2px solid var(--ghibli-leaf);
+}
+
+body.ghibli-world .resume .resume-item::before {
+  border: 2px solid var(--ghibli-leaf);
+  background: #fcf9f0;
+}
+
+body.ghibli-world .resume .resume-item h4 {
+  color: var(--ghibli-forest-dark);
+  font-family: "Quicksand", sans-serif;
+  font-weight: 700;
+}
+
+body.ghibli-world .resume .resume-item h5 {
+  background: rgba(88, 129, 87, 0.14);
+  color: var(--ghibli-forest-dark);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-weight: 600;
+}
+
+/* Cartes Domaines & Centres d'intérêt */
+body.ghibli-world .services .service-item,
+body.ghibli-world .portfolio .service-item {
+  background: var(--ghibli-card-bg);
+  border: 1.5px solid var(--ghibli-border);
+  border-radius: 24px;
+  padding: 2rem 1.5rem;
+  box-shadow: var(--ghibli-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.ghibli-world .services .service-item:hover,
+body.ghibli-world .portfolio .service-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(35, 61, 44, 0.16);
+}
+
+body.ghibli-world .services .service-item .icon,
+body.ghibli-world .portfolio .service-item .icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: rgba(88, 129, 87, 0.14);
+  color: var(--ghibli-forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 1.1rem;
+}
+
+/* Contact */
+body.ghibli-world .contact .info-item i {
+  background: rgba(88, 129, 87, 0.15);
+  color: var(--ghibli-forest);
+}
+
+body.ghibli-world .contact .info-item:hover i {
+  background: var(--ghibli-forest);
+  color: #ffffff;
+}
+
+body.ghibli-world .contact .php-email-form .form-control {
+  background-color: #ffffff;
+  border: 1.5px solid var(--ghibli-border);
+  border-radius: 14px;
+  color: var(--ghibli-ink);
+}
+
+body.ghibli-world .contact .php-email-form .form-control:focus {
+  border-color: var(--ghibli-leaf);
+  box-shadow: 0 0 0 0.2rem rgba(88, 129, 87, 0.2);
+}
+
+/* Footer & Bouton remonter */
+.ghibli-footer {
+  background: linear-gradient(180deg, rgba(234, 245, 236, 0.9), rgba(207, 233, 246, 0.95)) !important;
+  border-top: 1.5px solid var(--ghibli-border);
+  color: var(--ghibli-ink);
+}
+
+body.ghibli-world .footer .social-links a {
+  background: var(--ghibli-forest);
+  color: #ffffff;
+}
+
+body.ghibli-world .footer .social-links a:hover {
+  background: var(--ghibli-leaf);
+}
+
+body.ghibli-world .scroll-top {
+  background: var(--ghibli-forest);
+}
+
+body.ghibli-world .scroll-top:hover {
+  background: var(--ghibli-leaf);
+}
