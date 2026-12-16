@@ -1,0 +1,1131 @@
+/* ==========================================================================
+   STYLE PERSONA 5 — ÉDITION VERTE : CASES ANGULEUSES, CONTRASTE NOIR / LIME / BLANC
+   ========================================================================== */
+:root {
+  --p5-green: #5cf32b;
+  --p5-green-bright: #a6ff4d;
+  --p5-green-dark: #247100;
+  --p5-green-ink: #12300a;
+  --p5-black: #0b0d0a;
+  --p5-charcoal: #14170f;
+  --p5-white: #ffffff;
+  --p5-paper: #f6f7f2;
+  --p5-yellow: #ffd60a;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; }
+
+body.persona-body {
+  background-color: var(--p5-black);
+  color: var(--p5-black);
+  font-family: "Space Grotesk", sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--p5-green);
+  color: var(--p5-black);
+}
+
+/* --------------------------------------------------------------------------
+   DÉCOR DE FOND
+   -------------------------------------------------------------------------- */
+.p5-bg-pattern {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(92, 243, 43, 0.26) 2px, transparent 2px),
+    linear-gradient(135deg, #0b0d0a 0%, #111509 50%, #0a2403 100%);
+  background-size: 24px 24px, 100% 100%;
+  z-index: -3;
+  animation: p5Drift 26s linear infinite;
+}
+
+.p5-bg-glow {
+  position: fixed;
+  inset: -20%;
+  background:
+    radial-gradient(45% 40% at 78% 12%, rgba(92, 243, 43, 0.22), transparent 68%),
+    radial-gradient(40% 35% at 10% 80%, rgba(92, 243, 43, 0.12), transparent 70%);
+  z-index: -2;
+  animation: p5Breathe 12s ease-in-out infinite;
+}
+
+.p5-bg-stripes {
+  position: fixed;
+  inset: -30% -30% -30% 40%;
+  background: repeating-linear-gradient(
+    -35deg,
+    rgba(92, 243, 43, 0.06) 0 3px,
+    transparent 3px 22px
+  );
+  transform: rotate(2deg);
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes p5Drift {
+  to { background-position: 24px 24px, 0 0; }
+}
+@keyframes p5Breathe {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+/* Jauge de progression */
+.p5-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(92, 243, 43, 0.14);
+  z-index: 1200;
+}
+.p5-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--p5-green);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   NAVIGATION
+   -------------------------------------------------------------------------- */
+.p5-nav {
+  background: var(--p5-black);
+  border-bottom: 4px solid var(--p5-green);
+  padding: 0.75rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.6);
+}
+
+.p5-brand {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.7rem;
+  color: var(--p5-white);
+  text-decoration: none;
+  letter-spacing: 1.5px;
+  transition: color var(--transition-interactive);
+}
+
+.p5-brand:hover { color: var(--p5-green); }
+
+.p5-brand small {
+  color: var(--p5-green);
+  font-size: 1.1rem;
+}
+
+.p5-star {
+  color: var(--p5-green);
+  display: inline-block;
+  transform: rotate(-12deg);
+}
+
+.p5-menu-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.p5-tab {
+  display: inline-block;
+  background: var(--p5-white);
+  color: var(--p5-black);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  padding: 4px 14px;
+  text-decoration: none;
+  transform: skewX(-12deg);
+  border: 2px solid var(--p5-black);
+  transition:
+    background var(--transition-interactive),
+    color var(--transition-interactive),
+    transform var(--transition-interactive);
+}
+
+.p5-tab span {
+  display: inline-block;
+  transform: skewX(12deg);
+}
+
+.p5-tab:hover,
+.p5-tab.active {
+  background: var(--p5-green);
+  color: var(--p5-black);
+  transform: skewX(-12deg) translateY(-2px);
+}
+
+.p5-tab-green {
+  background: var(--p5-green);
+  color: var(--p5-black);
+}
+
+.p5-tab:focus-visible,
+.p5-brand:focus-visible,
+.p5-btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--p5-green-bright);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   HERO / PRÉSENTATION
+   -------------------------------------------------------------------------- */
+.p5-hero {
+  padding: 3.5rem 0 1rem;
+  position: relative;
+}
+
+.p5-hero-card {
+  position: relative;
+  background: var(--p5-paper);
+  border: 4px solid var(--p5-black);
+  box-shadow: 14px 14px 0 var(--p5-green);
+  padding: 2.6rem 2rem 2rem;
+  overflow: visible;
+}
+
+/* bandes d'angle façon affiche */
+.p5-hero-card::before {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: -4px;
+  width: 96px;
+  height: 96px;
+  background:
+    repeating-linear-gradient(-45deg, var(--p5-black) 0 6px, transparent 6px 14px);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.p5-tape-top {
+  position: absolute;
+  top: -16px;
+  left: 24px;
+  background: var(--p5-black);
+  color: var(--p5-white);
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 2px;
+  font-size: 1rem;
+  padding: 3px 16px;
+  transform: rotate(-1.5deg);
+  border: 2px solid var(--p5-green);
+  z-index: 2;
+}
+
+.p5-badge-rank {
+  display: inline-block;
+  background: var(--p5-yellow);
+  color: var(--p5-black);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border: 2px solid var(--p5-black);
+  transform: skewX(-10deg);
+  margin-bottom: 0.9rem;
+}
+
+.p5-main-title {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(2.9rem, 6.4vw, 5.1rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+}
+
+.p5-cut {
+  display: inline-block;
+  background: var(--p5-black);
+  color: var(--p5-white);
+  padding: 14px 18px 7px;
+  line-height: 1.2;
+  --rot: -2deg;
+  transform: rotate(var(--rot));
+  transform-origin: left center;
+}
+
+.p5-cut-green {
+  display: inline-block;
+  background: var(--p5-green);
+  color: var(--p5-black);
+  padding: 14px 18px 7px;
+  line-height: 1.2;
+  --rot: 1.5deg;
+  transform: rotate(var(--rot));
+  transform-origin: left center;
+  border: 3px solid var(--p5-black);
+}
+
+@keyframes p5Stamp {
+  from {
+    opacity: 0;
+    transform: rotate(calc(var(--rot) - 9deg)) scale(1.16) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--rot)) scale(1) translateY(0);
+  }
+}
+
+.p5-cut,
+.p5-cut-green {
+  animation: p5Stamp 0.75s var(--ease-out) both;
+}
+.p5-cut { animation-delay: 0.1s; }
+.p5-cut-green { animation-delay: 0.24s; }
+
+.p5-subtitle {
+  font-weight: 700;
+  font-size: 1.12rem;
+  border-left: 5px solid var(--p5-green);
+  padding-left: 12px;
+  margin-bottom: 1.2rem;
+  max-width: 34em;
+}
+
+.p5-rotate {
+  display: inline-block;
+  color: var(--p5-green-ink);
+  background: var(--p5-green);
+  padding: 0 6px;
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+.p5-rotate.is-out {
+  opacity: 0;
+  transform: translateY(-7px);
+}
+
+/* Boîte de dialogue / présentation */
+.p5-dialog {
+  position: relative;
+  background: var(--p5-black);
+  color: var(--p5-paper);
+  border: 3px solid var(--p5-black);
+  box-shadow: 8px 8px 0 var(--p5-green);
+  padding: 1.6rem 1.4rem 1.3rem;
+  margin-bottom: 1.5rem;
+}
+
+.p5-dialog::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--p5-paper);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.p5-dialog-name {
+  position: absolute;
+  top: -14px;
+  left: 16px;
+  background: var(--p5-green);
+  color: var(--p5-black);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 1.6px;
+  padding: 2px 12px;
+  border: 2px solid var(--p5-black);
+  transform: rotate(-1deg);
+}
+
+.p5-dialog-name span {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.p5-dialog-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.p5-dialog-text p { margin-bottom: 0.7rem; }
+.p5-dialog-text strong { color: var(--p5-green); }
+
+.p5-inline-tag {
+  display: inline-block;
+  background: var(--p5-green);
+  color: var(--p5-black);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  padding: 0 8px;
+  margin-left: 2px;
+  transform: skewX(-10deg);
+}
+
+.p5-dialog-next {
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  color: var(--p5-green);
+  font-size: 0.8rem;
+  animation: p5Blink 1.4s steps(2, start) infinite;
+}
+@keyframes p5Blink {
+  50% { opacity: 0.15; }
+}
+
+.p5-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.6rem;
+}
+
+.p5-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.p5-hero-stat {
+  background: var(--p5-white);
+  border: 2.5px solid var(--p5-black);
+  box-shadow: 4px 4px 0 var(--p5-black);
+  padding: 0.5rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.p5-hs-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--p5-green-dark);
+}
+
+.p5-hs-val {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.p5-hs-meta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.65;
+}
+
+.p5-hero-stat-live {
+  background: var(--p5-black);
+  color: var(--p5-white);
+  box-shadow: 4px 4px 0 var(--p5-green);
+}
+.p5-hero-stat-live .p5-hs-label { color: var(--p5-green); }
+.p5-hero-stat-live .p5-hs-val {
+  color: var(--p5-green);
+  animation: p5LivePulse 2.4s var(--ease-in-out) infinite;
+}
+@keyframes p5LivePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Portrait : ombre noire */
+.p5-portrait-stage {
+  position: relative;
+  transform: rotate(2deg);
+  transition: transform 500ms var(--ease-out);
+  will-change: transform;
+}
+
+.p5-portrait-box {
+  position: relative;
+  background:
+    radial-gradient(rgba(0, 0, 0, 0.20) 2.2px, transparent 2.4px) 0 0 / 13px 13px,
+    radial-gradient(120% 90% at 50% 4%, #8bfb57 0%, #5cf32b 46%, #2fa90a 100%);
+  border: 4px solid var(--p5-black);
+  box-shadow: 10px 10px 0 var(--p5-black);
+  transform: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.p5-portrait-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.10) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.10) 0 1px, transparent 1px 40px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Ombre de Pikachu qui fait coucou */
+.p5-pika {
+  position: relative;
+  padding: 26px 30px 18px;
+}
+
+.p5-pika-move {
+  position: relative;
+  transform-origin: 50% 94%;
+  animation: p5PikaWave 2.8s var(--ease-in-out) infinite;
+  will-change: transform;
+}
+
+.p5-pika-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(11px 9px 0 rgba(0, 0, 0, 0.26));
+}
+
+@keyframes p5PikaWave {
+  0%, 100% { transform: rotate(-3.5deg) translateY(0); }
+  20% { transform: rotate(3deg) translateY(-5px); }
+  40% { transform: rotate(-1.4deg) translateY(0); }
+  60% { transform: rotate(2.6deg) translateY(-3px); }
+  80% { transform: rotate(-2deg) translateY(0); }
+}
+
+/* bulle « COUCOU ! » */
+.p5-bubble {
+  position: absolute;
+  z-index: 4;
+  top: 9%;
+  right: 3%;
+  background: var(--p5-black);
+  color: var(--p5-green);
+  border: 3px solid var(--p5-black);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 1.6px;
+  padding: 3px 12px;
+  white-space: nowrap;
+  opacity: 0;
+  animation: p5Bubble 8s var(--ease-out) infinite;
+  transform-origin: 10% 100%;
+}
+
+.p5-bubble::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  bottom: -10px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid var(--p5-black);
+}
+
+@keyframes p5Bubble {
+  0%, 6% { opacity: 0; transform: scale(0.55) rotate(-16deg); }
+  11% { opacity: 1; transform: scale(1.08) rotate(-6deg); }
+  15% { transform: scale(1) rotate(-6deg); }
+  38% { opacity: 1; transform: scale(1) rotate(-6deg); }
+  46%, 100% { opacity: 0; transform: scale(0.7) rotate(-10deg); }
+}
+
+/* étincelles autour de la patte */
+.p5-spark {
+  position: absolute;
+  color: var(--p5-white);
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0;
+  animation: p5Spark 2.8s var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+.p5-spark-1 { right: 4%; top: 26%; font-size: 1.25rem; }
+.p5-spark-2 { right: 13%; top: 19%; animation-delay: 0.45s; }
+.p5-spark-3 { right: 24%; top: 27%; animation-delay: 0.9s; font-size: 0.75rem; }
+
+@keyframes p5Spark {
+  0%, 55% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  65% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+  80% { opacity: 0.9; transform: scale(1) rotate(45deg); }
+  95%, 100% { opacity: 0; transform: scale(0.4) rotate(70deg); }
+}
+
+.p5-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28%;
+  top: -30%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.10) 55%,
+    rgba(0, 0, 0, 0.34) 98%,
+    transparent 100%
+  );
+  animation: p5Scan 5.5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes p5Scan {
+  0% { top: -32%; }
+  100% { top: 104%; }
+}
+
+.p5-portrait-tag {
+  position: relative;
+  z-index: 3;
+  background: var(--p5-black);
+  color: var(--p5-green);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 1.5px;
+  padding: 4px;
+  text-align: center;
+  border-top: 3px solid var(--p5-black);
+}
+
+/* Tampons volants */
+.p5-stamp {
+  position: absolute;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 1.4px;
+  font-size: 0.95rem;
+  padding: 3px 10px;
+  border: 2px solid var(--p5-black);
+  z-index: 3;
+  white-space: nowrap;
+  animation: p5StampFloat 6s var(--ease-in-out) infinite;
+}
+
+.p5-stamp-a {
+  top: 6%;
+  left: -18px;
+  background: var(--p5-black);
+  color: var(--p5-green);
+  border-color: var(--p5-green);
+  transform: rotate(-8deg);
+  animation-delay: 0.2s;
+}
+
+.p5-stamp-b {
+  bottom: 22%;
+  right: -20px;
+  background: var(--p5-white);
+  color: var(--p5-black);
+  transform: rotate(6deg);
+  animation-delay: 1.1s;
+}
+
+.p5-stamp-c {
+  bottom: 4%;
+  left: -10px;
+  background: var(--p5-black);
+  color: var(--p5-green);
+  border-color: var(--p5-green);
+  transform: rotate(-3deg);
+  animation-delay: 2s;
+}
+
+@keyframes p5StampFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+/* Repère de défilement */
+.p5-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.8rem;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 2px;
+  color: var(--p5-black);
+  text-decoration: none;
+  border-bottom: 3px solid var(--p5-green);
+  padding-bottom: 2px;
+  transition: color var(--transition-interactive), gap var(--transition-interactive);
+}
+.p5-scroll-cue:hover { color: var(--p5-green-dark); gap: 0.8rem; }
+
+/* Entrée des blocs du hero */
+.p5-hero-card [data-anim] {
+  animation: p5Rise 0.85s var(--ease-out) both;
+}
+.p5-hero-card [data-anim]:not(.p5-cut):not(.p5-cut-green) { opacity: 0; }
+.p5-hero-card [data-anim="0"] { animation-delay: 0.05s; }
+.p5-hero-card [data-anim="1"],
+.p5-hero-card [data-anim="2"] { animation-delay: 0s; }
+.p5-hero-card [data-anim="3"] { animation-delay: 0.42s; }
+.p5-hero-card [data-anim="4"] { animation-delay: 0.54s; }
+.p5-hero-card [data-anim="5"] { animation-delay: 0.66s; }
+.p5-hero-card [data-anim="6"] { animation-delay: 0.78s; }
+
+@keyframes p5Rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   BANDEAU DÉFILANT
+   -------------------------------------------------------------------------- */
+.p5-ticker {
+  background: var(--p5-green);
+  border-top: 4px solid var(--p5-black);
+  border-bottom: 4px solid var(--p5-black);
+  overflow: hidden;
+  padding: 0.45rem 0;
+  margin-top: 2.4rem;
+}
+
+.p5-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: p5Ticker 32s linear infinite;
+}
+
+.p5-ticker-track span {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 2px;
+  color: var(--p5-black);
+  padding-right: 2rem;
+  white-space: nowrap;
+}
+
+@keyframes p5Ticker {
+  to { transform: translateX(-50%); }
+}
+
+/* --------------------------------------------------------------------------
+   CASES / BOÎTES
+   -------------------------------------------------------------------------- */
+.p5-box {
+  background: var(--p5-paper);
+  border: 4px solid var(--p5-black);
+  box-shadow: 10px 10px 0 var(--p5-black);
+  padding: 1.75rem;
+  position: relative;
+}
+
+.p5-box-dark {
+  background: var(--p5-charcoal);
+  color: var(--p5-white);
+  box-shadow: 10px 10px 0 var(--p5-green);
+}
+
+.p5-box-green-border {
+  box-shadow: 10px 10px 0 var(--p5-green);
+}
+
+.p5-box-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 3px solid currentColor;
+  padding-bottom: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.p5-box-header h2 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2rem;
+  letter-spacing: 1.5px;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.p5-num {
+  background: var(--p5-green);
+  color: var(--p5-black);
+  font-family: "Anton", sans-serif;
+  font-size: 1.2rem;
+  padding: 2px 10px;
+  transform: skewX(-12deg);
+  border: 2px solid var(--p5-black);
+  flex: none;
+}
+
+/* Apparition au défilement : volet qui s'ouvre, sans déplacement de contenu */
+[data-reveal] {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not(.is-in) {
+    opacity: 0;
+    clip-path: inset(0 0 34% 0);
+  }
+  [data-reveal] {
+    transition:
+      opacity 620ms var(--ease-out),
+      clip-path 720ms var(--ease-out);
+  }
+}
+
+/* Cellules d'infos */
+.p5-data-cell {
+  background: var(--p5-white);
+  border: 2.5px solid var(--p5-black);
+  padding: 0.65rem 0.85rem;
+  box-shadow: 4px 4px 0 var(--p5-black);
+  height: 100%;
+}
+
+.p5-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--p5-green-dark);
+  letter-spacing: 1px;
+}
+
+.p5-val {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.p5-val-live {
+  display: inline-block;
+  background: var(--p5-black);
+  color: var(--p5-green);
+  padding: 0 6px;
+}
+
+.p5-quote-strip {
+  background: var(--p5-black);
+  color: var(--p5-white);
+  padding: 0.75rem 1rem;
+  border-left: 6px solid var(--p5-green);
+  font-size: 0.92rem;
+}
+
+.p5-mini-kicker {
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+/* Inventaire Documents */
+.p5-doc-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--p5-white);
+  color: var(--p5-black);
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  border: 3px solid var(--p5-black);
+  box-shadow: 5px 5px 0 var(--p5-green);
+  transition:
+    transform var(--transition-interactive),
+    box-shadow var(--transition-interactive),
+    background var(--transition-interactive);
+}
+
+.p5-doc-item:hover {
+  transform: translate(-2px, -2px);
+  color: var(--p5-black);
+  background: var(--p5-green-bright);
+}
+
+.p5-doc-item:active { transform: translate(0, 0); }
+
+.p5-doc-icon {
+  font-size: 1.6rem;
+  color: var(--p5-green-dark);
+}
+
+.p5-doc-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.8px;
+}
+
+.p5-doc-meta {
+  font-size: 0.8rem;
+  color: #3d4436;
+}
+
+.p5-doc-action {
+  margin-left: auto;
+  background: var(--p5-black);
+  color: var(--p5-white);
+  font-family: "Bebas Neue", sans-serif;
+  padding: 2px 10px;
+  transform: skewX(-10deg);
+  flex: none;
+}
+
+/* Stats */
+.p5-cat-title {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.p5-cat-title span {
+  color: var(--p5-green-dark);
+}
+
+.p5-stat-row {
+  margin-bottom: 1rem;
+}
+
+.p5-stat-row strong {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.6px;
+}
+
+.p5-bar {
+  height: 16px;
+  background: var(--p5-white);
+  border: 2.5px solid var(--p5-black);
+  transform: skewX(-14deg);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.p5-bar-fill {
+  height: 100%;
+  width: 0;
+  background: var(--p5-black);
+  transition: width 1.1s var(--ease-out);
+}
+
+.p5-bar-fill.p5-bar-green {
+  background: var(--p5-green);
+}
+
+/* Timeline Parcours */
+.p5-tl-card {
+  background: var(--p5-white);
+  border: 2.5px solid var(--p5-black);
+  border-left: 8px solid var(--p5-green);
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.85rem;
+  transition: border-left-width var(--transition-interactive), background var(--transition-interactive);
+}
+
+.p5-tl-card:hover {
+  border-left-width: 14px;
+  background: #fbfdf7;
+}
+
+.p5-tl-card h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin: 0.25rem 0;
+}
+
+.p5-year {
+  display: inline-block;
+  background: var(--p5-black);
+  color: var(--p5-green);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  padding: 1px 10px;
+}
+
+/* Domaines & Loisirs */
+.p5-role-card,
+.p5-hobby-card {
+  background: var(--p5-white);
+  border: 3px solid var(--p5-black);
+  box-shadow: 6px 6px 0 var(--p5-black);
+  padding: 1.25rem;
+  transition:
+    transform var(--transition-interactive),
+    box-shadow var(--transition-interactive);
+}
+
+.p5-role-card:hover,
+.p5-hobby-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0 var(--p5-green);
+}
+
+.p5-role-icon,
+.p5-hobby-card i {
+  font-size: 2rem;
+  color: var(--p5-green-dark);
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.p5-role-card h3,
+.p5-hobby-card h3 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.8px;
+}
+
+.p5-role-card p,
+.p5-hobby-card p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* Contact & Boutons */
+.p5-contact-tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--p5-white);
+  color: var(--p5-black);
+  border: 3px solid var(--p5-black);
+  box-shadow: 5px 5px 0 var(--p5-black);
+  padding: 0.85rem 1rem;
+  transition: box-shadow var(--transition-interactive), transform var(--transition-interactive);
+}
+
+a.p5-contact-tile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--p5-green);
+  color: var(--p5-black);
+}
+
+.p5-contact-tile strong {
+  display: block;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 1px;
+  font-size: 1rem;
+}
+
+.p5-contact-tile i {
+  font-size: 1.5rem;
+  color: var(--p5-green-dark);
+}
+
+.p5-input {
+  border: 3px solid var(--p5-black) !important;
+  border-radius: 0 !important;
+  font-weight: 500;
+  padding: 0.7rem 0.9rem;
+  transition: box-shadow var(--transition-interactive);
+}
+
+.p5-input:focus {
+  box-shadow: 4px 4px 0 var(--p5-green) !important;
+  border-color: var(--p5-black) !important;
+}
+
+.p5-btn {
+  display: inline-block;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 1.2px;
+  padding: 8px 22px;
+  border: 3px solid var(--p5-black);
+  text-decoration: none;
+  transform: skewX(-10deg);
+  cursor: pointer;
+  transition:
+    transform var(--transition-interactive),
+    box-shadow var(--transition-interactive),
+    background var(--transition-interactive);
+}
+
+.p5-btn:hover {
+  transform: skewX(-10deg) translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--p5-black);
+}
+
+.p5-btn:active {
+  transform: skewX(-10deg) translate(0, 0);
+  box-shadow: 3px 3px 0 var(--p5-black);
+}
+
+.p5-btn-green {
+  background: var(--p5-green);
+  color: var(--p5-black) !important;
+  box-shadow: 5px 5px 0 var(--p5-black);
+}
+
+.p5-btn-green:hover { background: var(--p5-green-bright); }
+
+.p5-btn-white {
+  background: var(--p5-white);
+  color: var(--p5-black) !important;
+  box-shadow: 5px 5px 0 var(--p5-black);
+}
+
+.p5-footer {
+  background: var(--p5-black);
+  color: var(--p5-white);
+  border-top: 4px solid var(--p5-green);
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 1.5px;
+  font-size: 1.15rem;
+}
+
+.p5-footer strong { color: var(--p5-green); }
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .p5-hero { padding-top: 2.2rem; }
+  .p5-hero-card { padding: 2.2rem 1.25rem 1.6rem; box-shadow: 9px 9px 0 var(--p5-green); }
+  .p5-portrait-stage { max-width: 380px; margin: 0 auto 1rem; }
+  .p5-stamp-a { left: -8px; }
+  .p5-stamp-b { right: -8px; }
+  .p5-stamp-c { left: 4px; }
+  .p5-dialog { padding: 1.4rem 1rem 1.1rem; }
+}
+
+@media (max-width: 575.98px) {
+  .p5-main-title { font-size: clamp(2.3rem, 12vw, 3.2rem); gap: 0.3rem 0.4rem; }
+  .p5-hero-stats { grid-template-columns: 1fr; }
+  .p5-hs-val { font-size: 1.3rem; }
+  .p5-box { padding: 1.25rem; box-shadow: 6px 6px 0 var(--p5-black); }
+  .p5-box-dark,
+  .p5-box-green-border { box-shadow: 6px 6px 0 var(--p5-green); }
+  .p5-box-header h2 { font-size: 1.5rem; }
+  .p5-num { font-size: 1rem; padding: 2px 8px; }
+  .p5-brand { font-size: 1.35rem; }
+  .p5-tab { font-size: 1rem; padding: 3px 10px; }
+  .p5-doc-item { flex-wrap: wrap; }
+  .p5-doc-action { margin-left: 0; }
+  .p5-ticker-track span { font-size: 1rem; }
+  .p5-btn { font-size: 1.05rem; padding: 7px 16px; }
+  .p5-stamp { font-size: 0.8rem; }
+}
+
+/* Accessibilité : mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .p5-hero-card [data-anim],
+  .p5-cut,
+  .p5-cut-green { opacity: 1; }
+  .p5-pika-move,
+  .p5-spark { animation: none; }
+  .p5-pika-move { transform: none; }
+  .p5-ticker-track { animation: none; }
+}
